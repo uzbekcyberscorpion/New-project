@@ -1,0 +1,19 @@
+# Render.com uchun joylash sozlamasi (Blueprint)
+services:
+  - type: web
+    name: importer-erp
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    # Har ishga tushishda avval baza migratsiyalari bajariladi
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TZ
+        value: Asia/Tashkent
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: DATABASE_URL
+        sync: false # Neon yoki Render PostgreSQL ulanish manzili qo'lda kiritiladi

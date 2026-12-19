@@ -445,3 +445,20 @@ export async function getAvailable(ctx: Ctx, warehouseId: string, productIds: st
     .groupBy(stockLots.productId);
   return new Map(rows.map((r) => [r.productId, dec(r.qty)]));
 }
+
+/** Barcha omborlar bo'yicha mavjud qoldiqlar: { omborId: { tovarId: miqdor } } */
+export async function listAvailability(ctx: Ctx) {
+  requirePermission(ctx, "stock.view");
+  const rows = await db
+    .select({
+      warehouseId: stockLots.warehouseId,
+      productId: stockLots.productId,
+      qty: sql<string>`sum(${stockLots.qtyRemaining})`,
+    })
+    .from(stockLots)
+    .where(and(eq(stockLots.orgId, ctx.orgId), gt(stockLots.qtyRemaining, "0")))
+    .groupBy(stockLots.warehouseId, stockLots.productId);
+  const out: Record<string, Record<string, string>> = {};
+  for (const r of rows) (out[r.warehouseId] ??= {})[r.productId] = dec(r.qty).toFixed();
+  return out;
+}
