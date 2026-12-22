@@ -3,8 +3,8 @@ services:
   - type: web
     name: ozbekona
     runtime: node
-    plan: starter
-    buildCommand: npm ci && npm run build
+    plan: free # haqiqiy ish uchun: starter (uxlamaydi)
+    buildCommand: npm ci --include=dev && npm run build # NODE_ENV=production bo'lsa ham yig'ish vositalari o'rnatilsin
     # Har ishga tushishda avval baza migratsiyalari bajariladi
     startCommand: npm run db:migrate && npm start
     healthCheckPath: /login
@@ -13,6 +13,8 @@ services:
         value: production
       - key: TZ
         value: Asia/Tashkent
+      - key: NODE_VERSION
+        value: "22"
       - key: NEXT_TELEMETRY_DISABLED
         value: "1"
       - key: DATABASE_URL
