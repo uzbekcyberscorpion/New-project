@@ -20,15 +20,17 @@ export default async function DashboardPage() {
       <PageHeader title="Bosh sahifa" />
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {d.monthNetProfit !== null ? (
+          <Stat variant="hero" label="Shu oy sof foyda" value={money(d.monthNetProfit, b)} hint={d.monthExpenses.missingRates.length ? `Kurs kiritilmagan: ${d.monthExpenses.missingRates.join(", ")}` : `Savdo ${money(d.monthSales.revenue, b)} · xarajat ${money(d.monthExpenses.totalBase, b)}`} />
+        ) : (
+          <Stat variant="hero" label="Shu oy savdo" value={money(d.monthSales.revenue, b)} hint={`${d.monthSales.count} ta sotuv`} />
+        )}
         <Stat label="Bugungi savdo" value={money(d.todaySales.revenue, b)} hint={`${d.todaySales.count} ta sotuv${d.todaySales.grossProfit !== null ? ` · foyda ${money(d.todaySales.grossProfit, b)}` : ""}`} />
-        <Stat label="Shu oy savdo" value={money(d.monthSales.revenue, b)} hint={`${d.monthSales.count} ta sotuv`} />
         {d.monthSales.grossProfit !== null && (
           <Stat label="Shu oy yalpi foyda" value={money(d.monthSales.grossProfit, b)} hint={`Xarajatlar: ${money(d.monthExpenses.totalBase, b)}`} />
         )}
-        {d.monthNetProfit !== null && (
-          <Stat label="Shu oy sof foyda" value={money(d.monthNetProfit, b)} tone={d.monthNetProfit.startsWith("-") ? "red" : "green"} hint={d.monthExpenses.missingRates.length ? `Kurs yo'q: ${d.monthExpenses.missingRates.join(", ")}` : undefined} />
-        )}
-        <Stat label="Mijozlar qarzi (bizga)" value={totals(d.receivables.totals)} />
+
+        <Stat label="Mijozlar qarzi (bizga)" value={totals(d.receivables.totals)} tone={d.receivables.totals.length ? "red" : undefined} />
         <Stat label="Ta'minotchilarga qarzimiz" value={totals(d.payables.totals)} hint={d.payables.advances.length ? <>Avans: {d.payables.advances.map((a) => money(a.amount, a.currency)).join(", ")}</> : undefined} />
         {d.stockValue !== null && <Stat label="Ombordagi tovar (tannarxda)" value={money(d.stockValue, b)} />}
         <Stat label="Kam qolgan tovarlar" value={d.lowStockCount} tone={d.lowStockCount ? "red" : undefined} />

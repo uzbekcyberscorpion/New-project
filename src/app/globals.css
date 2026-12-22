@@ -1,27 +1,105 @@
 @import "tailwindcss";
 
+/*
+ * Karvonboshi ranglari — Samarqand koshinlaridan ilhomlangan:
+ *   feruza (asosiy), lojuvard (yon menyu), za'faron (urg'u), anor (qarz va xato).
+ * Tailwind'ning standart nomlari shu palitraga bog'langan, shuning uchun
+ * butun ilova bir joydan boshqariladi. Matn ranglari oq fonda kamida 4.5:1 kontrastga ega.
+ */
+@theme {
+  /* feruza — asosiy tugmalar, havolalar, faol menyu */
+  --color-blue-50: #edfaf8;
+  --color-blue-100: #d2f3ee;
+  --color-blue-200: #a6e6dd;
+  --color-blue-300: #6dd3c7;
+  --color-blue-400: #33b8ac;
+  --color-blue-500: #149c93;
+  --color-blue-600: #0b7f79;
+  --color-blue-700: #0b6662;
+  --color-blue-800: #0d514f;
+  --color-blue-900: #0e4342;
+
+  /* iliq neytral — qog'oz foni va matnlar */
+  --color-slate-50: #f7f5ef;
+  --color-slate-100: #efece3;
+  --color-slate-200: #e3dfd3;
+  --color-slate-300: #cdc8b8;
+  --color-slate-400: #9d9886;
+  --color-slate-500: #6b675a;
+  --color-slate-600: #555247;
+  --color-slate-700: #403e36;
+  --color-slate-800: #2a2924;
+  --color-slate-900: #1a1a17;
+
+  /* foyda va muvaffaqiyat */
+  --color-green-50: #eaf8f0;
+  --color-green-100: #d3f0df;
+  --color-green-600: #18864b;
+  --color-green-700: #13703e;
+
+  /* anor — qarz, xato, bekor qilish */
+  --color-red-50: #fdf0f1;
+  --color-red-100: #fbdde1;
+  --color-red-400: #ef7a88;
+  --color-red-600: #c42840;
+  --color-red-700: #a51f35;
+
+  /* za'faron — ogohlantirish va urg'u */
+  --color-amber-100: #fcefd2;
+  --color-amber-400: #f2a93b;
+  --color-amber-700: #985300;
+  --color-amber-800: #7d4505;
+
+  /* lojuvard — partiya holatlari, yon menyu */
+  --color-purple-100: #e4e5fb;
+  --color-purple-700: #3b3fa6;
+
+  --color-lapis-700: #232a6b;
+  --color-lapis-800: #1b2054;
+  --color-lapis-900: #141840;
+  --color-saffron: #f2a93b;
+}
+
 @layer base {
-  body { @apply bg-slate-50 text-slate-900 antialiased; }
-  h1 { @apply text-xl font-semibold; }
-  h2 { @apply text-lg font-semibold; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-slate-50 text-slate-900 antialiased; -webkit-tap-highlight-color: transparent; }
+  h1 { @apply text-2xl font-bold tracking-tight; }
+  h2 { @apply text-lg font-semibold tracking-tight; }
   label { @apply text-sm font-medium text-slate-700; }
+  :focus-visible { outline: 3px solid var(--color-saffron); outline-offset: 2px; }
+  input, select, textarea { font-size: 16px; } /* telefonda avtomatik kattalashishning oldini oladi */
+  @media (min-width: 640px) { input, select, textarea { font-size: 14px; } }
 }
 
 @layer components {
-  .card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm; }
-  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100; }
-  .btn { @apply inline-flex items-center justify-center gap-1 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply inline-flex items-center justify-center gap-1 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700; }
-  .btn-secondary { @apply inline-flex items-center justify-center gap-1 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
-  .btn-danger { @apply inline-flex items-center justify-center gap-1 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 bg-red-600 text-white hover:bg-red-700; }
-  .btn-sm { @apply px-2.5 py-1 text-xs; }
+  .card { @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(26,26,23,0.04),0_8px_24px_-12px_rgba(26,26,23,0.12)]; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:bg-slate-100; }
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-blue-600 text-white shadow-sm shadow-blue-900/20 hover:bg-blue-700; }
+  .btn-secondary { @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800; }
+  .btn-danger { @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply min-h-8 rounded-lg px-2.5 py-1 text-xs; }
   .table { @apply w-full text-sm; }
-  .table th { @apply border-b border-slate-200 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
-  .table td { @apply border-b border-slate-100 px-3 py-2 align-top; }
-  .table tr:hover td { @apply bg-slate-50; }
+  .table th { @apply border-b border-slate-200 bg-slate-50/70 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .table td { @apply border-b border-slate-100 px-3 py-2.5 align-top; }
+  .table tr:last-child td { @apply border-b-0; }
+  .table tbody tr:hover td { @apply bg-blue-50/40; }
   .num { @apply text-right tabular-nums whitespace-nowrap; }
-  .badge { @apply inline-block rounded-full px-2 py-0.5 text-xs font-medium; }
-  .link { @apply text-blue-600 hover:underline; }
+  .badge { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .link { @apply font-medium text-blue-700 underline-offset-2 hover:underline; }
   .field { @apply flex flex-col gap-1; }
   .muted { @apply text-sm text-slate-500; }
+  details.card > summary { @apply list-none font-semibold text-blue-700; }
+  details.card > summary::-webkit-details-marker { display: none; }
+
+  /* Koshin naqshi (yon menyu va asosiy kartalar uchun, juda yengil) */
+  .girih {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.2'%3E%3Cpath d='M24 2l6 16 16 6-16 6-6 16-6-16L2 24l16-6z'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+@media print {
+  aside, header, nav, .print\:hidden { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; }
 }

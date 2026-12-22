@@ -1,7 +1,7 @@
 # Render.com uchun joylash sozlamasi (Blueprint)
 services:
   - type: web
-    name: importer-erp
+    name: karvonboshi
     runtime: node
     plan: starter
     buildCommand: npm ci && npm run build

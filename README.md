@@ -1,4 +1,4 @@
-# Importyor — savdo, ombor va moliya boshqaruvi
+# Karvonboshi — import, ombor, savdo va qarzlar boshqaruvi
 
 Xorijdan (Xitoy, Turkiya, BAA va boshqalar) tovar olib kelib, O'zbekistonda sotadigan
 tadbirkorlar uchun boshqaruv tizimi. Zavodga buyurtma berilgan kundan to tovar sotilib,
