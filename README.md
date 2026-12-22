@@ -86,3 +86,25 @@ tests/                   — avtomatik testlar
 - Tashkilot uchun vaqt mintaqasi sozlamasi (hozir Toshkent vaqti)
 - Mijozlarga qaytarilgan tovar (qisman qaytarish)
 - Click / Payme integratsiyasi
+
+## Android ilovasi (APK)
+
+`android/` papkasida Karvonboshi uchun Android ilovasi bor. U serverdagi tizimni to'liq ekranda ochadi; ma'lumotlar telefonda emas, serverda saqlanadi.
+
+- Birinchi ochilishda server manzili so'raladi (masalan `kompaniya.onrender.com`). Keyinchalik uni menyudagi "Server manzili" bandidan o'zgartirish mumkin.
+- Internetdagi server uchun faqat `https` ishlaydi. Oddiy `http` faqat ofisdagi ichki tarmoq manzillariga (192.168.x.x, 10.x.x.x) ruxsat etiladi.
+- Chop etish tugmasi telefonning chop etish va PDF oynasini ochadi.
+
+Yig'ish (Android SDK va JDK 17+ kerak):
+
+```bash
+cd android
+echo "sdk.dir=/path/to/android-sdk" > local.properties
+# imzolash kaliti: keystore.properties + .keystore fayli (repoga qo'shilmaydi!)
+./gradlew assembleRelease                                     # manzil so'raladi
+./gradlew assembleRelease -PserverUrl=https://kompaniya.onrender.com/  # manzil oldindan yozilgan
+```
+
+Natija: `android/app/build/outputs/apk/release/app-release.apk`.
+
+**Muhim:** imzolash kalitini (`karvonboshi-release.keystore` va `keystore.properties`) yo'qotmang. Ilovaning keyingi yangilanishlari faqat shu kalit bilan imzolansa, eski ilova ustiga o'rnatiladi.

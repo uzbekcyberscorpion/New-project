@@ -1,0 +1,44 @@
+plugins { id "com.android.application" }
+
+// Imzolash kaliti repoda saqlanmaydi: android/keystore.properties va kalit fayli alohida saqlanadi.
+def ksFile = rootProject.file("keystore.properties")
+def ks = new Properties()
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+android {
+    namespace "uz.karvonboshi.app"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "uz.karvonboshi.app"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0.0"
+        // Oldindan to'ldiriladigan server manzili (bo'sh bo'lsa, birinchi ochilishda so'raladi)
+        buildConfigField "String", "DEFAULT_URL", "\"${project.findProperty('serverUrl') ?: ''}\""
+    }
+
+    signingConfigs {
+        if (ks.getProperty("storeFile")) {
+            release {
+                storeFile rootProject.file(ks.getProperty("storeFile"))
+                storePassword ks.getProperty("storePassword")
+                keyAlias ks.getProperty("keyAlias")
+                keyPassword ks.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks.getProperty("storeFile")) signingConfig signingConfigs.release
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
