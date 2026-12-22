@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import "./print-button"; // Window.KarvonboshiApp turi
+import "./print-button"; // Window.OzbekonaApp turi
 import { Icon, Logo } from "./icons";
 
 export interface NavItem {
@@ -18,7 +18,7 @@ export function Nav({ items, orgName, userName, roleLabel, logout }: { items: Na
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [inApp, setInApp] = useState(false);
-  useEffect(() => setInApp(!!window.KarvonboshiApp), []);
+  useEffect(() => setInApp(!!window.OzbekonaApp), []);
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -36,7 +36,7 @@ export function Nav({ items, orgName, userName, roleLabel, logout }: { items: Na
       <div className="font-semibold text-white">{userName}</div>
       <div className="text-white/60">{roleLabel}</div>
       {inApp && (
-        <button type="button" onClick={() => window.KarvonboshiApp?.changeServer()} className="mt-3 inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-white/80 hover:bg-white/10 hover:text-white">
+        <button type="button" onClick={() => window.OzbekonaApp?.changeServer()} className="mt-3 inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-white/80 hover:bg-white/10 hover:text-white">
           <Icon name="gear" className="h-4 w-4" /> Server manzili
         </button>
       )}
@@ -70,11 +70,11 @@ export function Nav({ items, orgName, userName, roleLabel, logout }: { items: Na
   return (
     <>
       {/* Kompyuter: yon menyu */}
-      <aside className="girih sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-lapis-800 lg:flex">
+      <aside className="naqsh sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-plum-800 lg:flex">
         <Link href="/" className="flex items-center gap-3 px-5 py-5">
           <Logo />
           <div className="min-w-0">
-            <div className="text-lg font-extrabold leading-tight tracking-tight text-white">Karvonboshi</div>
+            <div className="text-lg font-extrabold leading-tight tracking-tight text-white">O‘zbekona</div>
             <div className="truncate text-xs text-white/60">{orgName}</div>
           </div>
         </Link>
@@ -86,7 +86,7 @@ export function Nav({ items, orgName, userName, roleLabel, logout }: { items: Na
       <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-slate-200 bg-white/90 px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] backdrop-blur lg:hidden print:hidden">
         <Link href="/" aria-label="Bosh sahifa"><Logo className="h-9 w-9" /></Link>
         <div className="min-w-0 flex-1">
-          <div className="font-extrabold leading-tight tracking-tight">Karvonboshi</div>
+          <div className="font-extrabold leading-tight tracking-tight">O‘zbekona</div>
           <div className="truncate text-xs text-slate-500">{orgName}</div>
         </div>
       </header>
@@ -118,7 +118,7 @@ export function Nav({ items, orgName, userName, roleLabel, logout }: { items: Na
       {open && (
         <div className="fixed inset-0 z-20 lg:hidden">
           <button className="absolute inset-0 bg-slate-900/40" aria-label="Yopish" onClick={() => setOpen(false)} />
-          <div className="girih absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-3xl bg-lapis-800 pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
+          <div className="naqsh absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-3xl bg-plum-800 pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
             <div className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-white/25" />
             {list}
             {footer}

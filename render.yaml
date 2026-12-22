@@ -1,7 +1,7 @@
 # Render.com uchun joylash sozlamasi (Blueprint)
 services:
   - type: web
-    name: karvonboshi
+    name: ozbekona
     runtime: node
     plan: starter
     buildCommand: npm ci && npm run build

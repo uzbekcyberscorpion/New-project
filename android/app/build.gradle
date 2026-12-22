@@ -6,11 +6,11 @@ def ks = new Properties()
 if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
 
 android {
-    namespace "uz.karvonboshi.app"
+    namespace "uz.ozbekona.app"
     compileSdk 36
 
     defaultConfig {
-        applicationId "uz.karvonboshi.app"
+        applicationId "uz.ozbekona.app"
         minSdk 24
         targetSdk 36
         versionCode 1

@@ -26,7 +26,7 @@ export default async function DashboardPage() {
         ) : (
           <Stat variant="hero" icon="receipt" label="Shu oy savdo" value={money(d.monthSales.revenue, b)} hint={`${d.monthSales.count} ta sotuv`} />
         )}
-        <Stat icon="receipt" accent="teal" label="Bugungi savdo" value={money(d.todaySales.revenue, b)} hint={`${d.todaySales.count} ta sotuv${d.todaySales.grossProfit !== null ? ` · foyda ${money(d.todaySales.grossProfit, b)}` : ""}`} />
+        <Stat icon="receipt" accent="atlas" label="Bugungi savdo" value={money(d.todaySales.revenue, b)} hint={`${d.todaySales.count} ta sotuv${d.todaySales.grossProfit !== null ? ` · foyda ${money(d.todaySales.grossProfit, b)}` : ""}`} />
         {d.monthSales.grossProfit !== null && (
           <Stat icon="tag" accent="green" label="Shu oy yalpi foyda" value={money(d.monthSales.grossProfit, b)} hint={`Xarajatlar: ${money(d.monthExpenses.totalBase, b)}`} />
         )}

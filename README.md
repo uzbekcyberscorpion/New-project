@@ -1,4 +1,4 @@
-# Karvonboshi — import, ombor, savdo va qarzlar boshqaruvi
+# O‘zbekona — import, ombor, savdo va qarzlar boshqaruvi
 
 Xorijdan (Xitoy, Turkiya, BAA va boshqalar) tovar olib kelib, O'zbekistonda sotadigan
 tadbirkorlar uchun boshqaruv tizimi. Zavodga buyurtma berilgan kundan to tovar sotilib,
@@ -89,7 +89,7 @@ tests/                   — avtomatik testlar
 
 ## Android ilovasi (APK)
 
-`android/` papkasida Karvonboshi uchun Android ilovasi bor. U serverdagi tizimni to'liq ekranda ochadi; ma'lumotlar telefonda emas, serverda saqlanadi.
+`android/` papkasida O‘zbekona uchun Android ilovasi bor. U serverdagi tizimni to'liq ekranda ochadi; ma'lumotlar telefonda emas, serverda saqlanadi.
 
 - Birinchi ochilishda server manzili so'raladi (masalan `kompaniya.onrender.com`). Keyinchalik uni menyudagi "Server manzili" bandidan o'zgartirish mumkin.
 - Internetdagi server uchun faqat `https` ishlaydi. Oddiy `http` faqat ofisdagi ichki tarmoq manzillariga (192.168.x.x, 10.x.x.x) ruxsat etiladi.
@@ -107,4 +107,4 @@ echo "sdk.dir=/path/to/android-sdk" > local.properties
 
 Natija: `android/app/build/outputs/apk/release/app-release.apk`.
 
-**Muhim:** imzolash kalitini (`karvonboshi-release.keystore` va `keystore.properties`) yo'qotmang. Ilovaning keyingi yangilanishlari faqat shu kalit bilan imzolansa, eski ilova ustiga o'rnatiladi.
+**Muhim:** imzolash kalitini (`ozbekona-release.keystore` va `keystore.properties`) yo'qotmang. Ilovaning keyingi yangilanishlari faqat shu kalit bilan imzolansa, eski ilova ustiga o'rnatiladi.

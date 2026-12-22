@@ -1,62 +1,66 @@
 @import "tailwindcss";
 
 /*
- * Karvonboshi ranglari — Samarqand koshinlaridan ilhomlangan:
- *   feruza (asosiy), lojuvard (yon menyu), za'faron (urg'u), anor (qarz va xato).
- * Tailwind'ning standart nomlari shu palitraga bog'langan, shuning uchun
- * butun ilova bir joydan boshqariladi. Matn ranglari oq fonda kamida 4.5:1 kontrastga ega.
+ * O‘zbekona ranglari — o‘zbek atlasi (abr) va do‘ppi naqshlaridan ilhomlangan:
+ *   tun binafsha (menyu), atlas qirmizi (havolalar, faol holat), za’faron oltin (asosiy tugmalar),
+ *   zumrad (foyda), olovrang qizil (qarz va xato).
+ * Tailwind'ning standart nomlari shu palitraga bog'langan — butun ilova bir joydan boshqariladi.
+ * Matn ranglari oq va krem fonda kamida 4.5:1 kontrastga ega.
  */
 @theme {
-  /* feruza — asosiy tugmalar, havolalar, faol menyu */
-  --color-blue-50: #edfaf8;
-  --color-blue-100: #d2f3ee;
-  --color-blue-200: #a6e6dd;
-  --color-blue-300: #6dd3c7;
-  --color-blue-400: #33b8ac;
-  --color-blue-500: #149c93;
-  --color-blue-600: #0b7f79;
-  --color-blue-700: #0b6662;
-  --color-blue-800: #0d514f;
-  --color-blue-900: #0e4342;
+  /* atlas qirmizi — havolalar, faol menyu, fokus */
+  --color-blue-50: #fdf0f7;
+  --color-blue-100: #fadbeb;
+  --color-blue-200: #f4b6d6;
+  --color-blue-300: #e985b8;
+  --color-blue-400: #d9549a;
+  --color-blue-500: #c2307c;
+  --color-blue-600: #a51f67;
+  --color-blue-700: #861a55;
+  --color-blue-800: #6b1746;
+  --color-blue-900: #4f1236;
 
-  /* iliq neytral — qog'oz foni va matnlar */
-  --color-slate-50: #f7f5ef;
-  --color-slate-100: #efece3;
-  --color-slate-200: #e3dfd3;
-  --color-slate-300: #cdc8b8;
-  --color-slate-400: #9d9886;
-  --color-slate-500: #6b675a;
-  --color-slate-600: #555247;
-  --color-slate-700: #403e36;
-  --color-slate-800: #2a2924;
-  --color-slate-900: #1a1a17;
+  /* iliq krem neytral — qog'oz foni va matnlar */
+  --color-slate-50: #f8f3ea;
+  --color-slate-100: #f0e9dc;
+  --color-slate-200: #e5dccb;
+  --color-slate-300: #d0c5b0;
+  --color-slate-400: #a09580;
+  --color-slate-500: #6e6553;
+  --color-slate-600: #574f40;
+  --color-slate-700: #423b30;
+  --color-slate-800: #2c2720;
+  --color-slate-900: #1c1814;
 
-  /* foyda va muvaffaqiyat */
-  --color-green-50: #eaf8f0;
-  --color-green-100: #d3f0df;
-  --color-green-600: #18864b;
-  --color-green-700: #13703e;
+  /* zumrad — foyda va muvaffaqiyat */
+  --color-green-50: #e9f8f1;
+  --color-green-100: #d0f0e2;
+  --color-green-600: #12805a;
+  --color-green-700: #0d6a4a;
 
-  /* anor — qarz, xato, bekor qilish */
-  --color-red-50: #fdf0f1;
-  --color-red-100: #fbdde1;
-  --color-red-400: #ef7a88;
-  --color-red-600: #c42840;
-  --color-red-700: #a51f35;
+  /* olovrang qizil — qarz, xato, bekor qilish (qirmizidan aniq farq qiladi) */
+  --color-red-50: #fef2ee;
+  --color-red-100: #fde0d7;
+  --color-red-400: #f0876b;
+  --color-red-600: #cc3517;
+  --color-red-700: #ae2a10;
 
-  /* za'faron — ogohlantirish va urg'u */
-  --color-amber-100: #fcefd2;
+  /* za'faron oltin — asosiy tugmalar va ogohlantirish */
+  --color-amber-100: #fdefd3;
   --color-amber-400: #f2a93b;
-  --color-amber-700: #985300;
-  --color-amber-800: #7d4505;
+  --color-amber-500: #e8962a;
+  --color-amber-700: #965200;
+  --color-amber-800: #7a4304;
 
-  /* lojuvard — partiya holatlari, yon menyu */
+  /* lojuvard — qo'shimcha urg'u */
   --color-purple-100: #e4e5fb;
   --color-purple-700: #3b3fa6;
 
-  --color-lapis-700: #232a6b;
-  --color-lapis-800: #1b2054;
-  --color-lapis-900: #141840;
+  /* tun binafsha — yon menyu va asosiy karta */
+  --color-plum-600: #7a2468;
+  --color-plum-700: #5a1a4f;
+  --color-plum-800: #43123c;
+  --color-plum-900: #2e0b29;
   --color-saffron: #f2a93b;
 }
 
@@ -66,16 +70,16 @@
   h1 { @apply text-2xl font-bold tracking-tight; }
   h2 { @apply text-lg font-semibold tracking-tight; }
   label { @apply text-sm font-medium text-slate-700; }
-  :focus-visible { outline: 3px solid var(--color-saffron); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--color-blue-400); outline-offset: 2px; }
   input, select, textarea { font-size: 16px; } /* telefonda avtomatik kattalashishning oldini oladi */
   @media (min-width: 640px) { input, select, textarea { font-size: 14px; } }
 }
 
 @layer components {
   .card { @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(26,26,23,0.04),0_8px_24px_-12px_rgba(26,26,23,0.12)]; }
-  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:bg-slate-100; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100 disabled:bg-slate-100; }
   .btn { @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-blue-600 text-white shadow-sm shadow-blue-900/20 hover:bg-blue-700; }
+  .btn-primary { @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-saffron text-plum-900 shadow-sm shadow-amber-700/30 hover:bg-amber-500; }
   .btn-secondary { @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800; }
   .btn-danger { @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 bg-red-600 text-white hover:bg-red-700; }
   .btn-sm { @apply min-h-8 rounded-lg px-2.5 py-1 text-xs; }
@@ -92,9 +96,9 @@
   details.card > summary { @apply list-none font-semibold text-blue-700; }
   details.card > summary::-webkit-details-marker { display: none; }
 
-  /* Koshin naqshi (yon menyu va asosiy kartalar uchun, juda yengil) */
-  .girih {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.2'%3E%3Cpath d='M24 2l6 16 16 6-16 6-6 16-6-16L2 24l16-6z'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  /* Atlas (abr) naqshi — yon menyu va asosiy karta uchun, juda yengil */
+  .naqsh {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='72' viewBox='0 0 40 72'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M20 2l3 5-1 1 5 7-1 1 7 10-7 10 1 1-5 7 1 1-3 5-3-5 1-1-5-7 1-1-7-10 7-10-1-1 5-7-1-1z'/%3E%3Cpath d='M0 38l3 5-1 1 4 6-4 6 1 1-3 5zM40 38l-3 5 1 1-4 6 4 6-1 1 3 5z'/%3E%3C/g%3E%3C/svg%3E");
   }
 }
 

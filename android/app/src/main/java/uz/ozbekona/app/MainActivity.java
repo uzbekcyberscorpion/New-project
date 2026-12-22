@@ -1,4 +1,4 @@
-package uz.karvonboshi.app;
+package uz.ozbekona.app;
 
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
@@ -50,19 +50,21 @@ import java.net.InetAddress;
 import java.util.Locale;
 
 /**
- * Karvonboshi Android ilovasi: serverdagi Karvonboshi tizimini to'liq ekranli ilova sifatida ochadi.
+ * O‘zbekona Android ilovasi: serverdagi O‘zbekona tizimini to'liq ekranli ilova sifatida ochadi.
  * Ma'lumotlar telefonda saqlanmaydi — hammasi serverda (bir nechta xodim bir vaqtda ishlashi uchun).
  */
 public class MainActivity extends Activity {
-    private static final String PREFS = "karvonboshi";
+    private static final String PREFS = "ozbekona";
     private static final String KEY_URL = "server_url";
 
-    private static final int LAPIS = Color.parseColor("#1B2054");
-    private static final int FERUZA = Color.parseColor("#0B7F79");
-    private static final int PAPER = Color.parseColor("#F7F5EF");
-    private static final int INK = Color.parseColor("#1A1A17");
-    private static final int MUTED = Color.parseColor("#6B675A");
-    private static final int ANOR = Color.parseColor("#A51F35");
+    // Ranglar veb-ilova bilan bir xil: tun binafsha, za'faron oltin, krem qog'oz
+    private static final int PLUM = Color.parseColor("#43123C");
+    private static final int PLUM_DARK = Color.parseColor("#2E0B29");
+    private static final int OLTIN = Color.parseColor("#F2A93B");
+    private static final int PAPER = Color.parseColor("#F8F3EA");
+    private static final int INK = Color.parseColor("#1C1814");
+    private static final int MUTED = Color.parseColor("#6E6553");
+    private static final int QIZIL = Color.parseColor("#AE2A10");
 
     private FrameLayout root;
     private WebView web;
@@ -139,13 +141,13 @@ public class MainActivity extends Activity {
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setSupportMultipleWindows(false);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
-        s.setUserAgentString(s.getUserAgentString() + " KarvonboshiApp/" + BuildConfig.VERSION_NAME);
+        s.setUserAgentString(s.getUserAgentString() + " OzbekonaApp/" + BuildConfig.VERSION_NAME);
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
         cookies.setAcceptThirdPartyCookies(web, false);
 
-        web.addJavascriptInterface(new Bridge(), "KarvonboshiApp");
+        web.addJavascriptInterface(new Bridge(), "OzbekonaApp");
         web.setWebViewClient(new Client());
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -158,7 +160,7 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setMax(100);
-        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#F2A93B")));
+        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(OLTIN));
         root.addView(progress, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3), Gravity.TOP));
 
         if (state != null && web.restoreState(state) != null) return;
@@ -218,7 +220,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (web == null) return;
                 PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
-                String name = (title == null || title.trim().isEmpty()) ? "Karvonboshi" : title.trim();
+                String name = (title == null || title.trim().isEmpty()) ? "O‘zbekona" : title.trim();
                 pm.print(name, web.createPrintDocumentAdapter(name), new PrintAttributes.Builder().build());
             });
         }
@@ -245,7 +247,7 @@ public class MainActivity extends Activity {
         logo.setImageResource(R.mipmap.ic_launcher);
         box.addView(logo, new LinearLayout.LayoutParams(dp(72), dp(72)));
 
-        box.addView(text("Karvonboshi", 28, Color.WHITE, true), margins(0, dp(14), 0, 0));
+        box.addView(text("O‘zbekona", 28, Color.WHITE, true), margins(0, dp(14), 0, 0));
         box.addView(text("Yukdan foydagacha — hammasi nazoratda", 15, Color.argb(190, 255, 255, 255), false), margins(0, dp(4), 0, dp(28)));
 
         LinearLayout card = new LinearLayout(this);
@@ -267,7 +269,7 @@ public class MainActivity extends Activity {
         if (current != null) input.setText(current);
         card.addView(input);
 
-        final TextView err = text("", 13, ANOR, false);
+        final TextView err = text("", 13, QIZIL, false);
         err.setVisibility(View.GONE);
         card.addView(err, margins(0, dp(8), 0, 0));
 
@@ -276,8 +278,8 @@ public class MainActivity extends Activity {
         go.setAllCaps(false);
         go.setTextSize(16);
         go.setTypeface(Typeface.DEFAULT_BOLD);
-        go.setTextColor(Color.WHITE);
-        go.setBackground(rounded(FERUZA, 14));
+        go.setTextColor(PLUM_DARK);
+        go.setBackground(rounded(OLTIN, 14));
         card.addView(go, margins(0, dp(14), 0, 0, ViewGroup.LayoutParams.MATCH_PARENT, dp(50)));
 
         View.OnClickListener submit = v -> {
@@ -362,8 +364,8 @@ public class MainActivity extends Activity {
         retry.setAllCaps(false);
         retry.setTextSize(16);
         retry.setTypeface(Typeface.DEFAULT_BOLD);
-        retry.setTextColor(Color.WHITE);
-        retry.setBackground(rounded(FERUZA, 14));
+        retry.setTextColor(PLUM_DARK);
+        retry.setBackground(rounded(OLTIN, 14));
         retry.setOnClickListener(v -> {
             removeOverlay();
             if (web != null) web.reload();
@@ -385,7 +387,7 @@ public class MainActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER);
         box.setPadding(dp(24), dp(48), dp(24), dp(48));
-        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Color.parseColor("#141840"), LAPIS, Color.parseColor("#0D514F")});
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{PLUM_DARK, PLUM, Color.parseColor("#5A1A4F")});
         box.setBackground(bg);
         box.setClickable(true); // ostidagi WebView'ga bosish o'tmasin
         return box;

@@ -24,18 +24,22 @@ export function Icon({ name, className = "h-5 w-5" }: { name: string; className?
   );
 }
 
-/** Karvonboshi belgisi: feruza fonda koshin yulduzi (Ipak yo'li yo'lchi yulduzi), markazida za'faron. */
-export const STAR_PATH =
-  "M24.00 8.50L27.90 14.58L34.96 13.04L33.42 20.10L39.50 24.00L33.42 27.90L34.96 34.96L27.90 33.42L24.00 39.50L20.10 33.42L13.04 34.96L14.58 27.90L8.50 24.00L14.58 20.10L13.04 13.04L20.10 14.58z";
+/** O‘zbekona belgisi: tun binafsha fonda atlas (abr) olmosi — za'faron, qirmizi va oq. */
+export const MARK = {
+  bg: "#43123c",
+  outer: "M24 6l3 4-1 1 4 5-1 1 6 8-6 8 1 1-4 5 1 1-3 4-3-4 1-1-4-5 1-1-6-8 6-8-1-1 4-5-1-1z",
+  inner: "M24 15l2 3-1 1 4 6-4 6 1 1-2 3-2-3 1-1-4-6 4-6-1-1z",
+  core: "M24 21.5l3 3.5-3 3.5-3-3.5z",
+};
 
 export function Logo({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      {/* Gradient ishlatilmaydi: bir sahifada bir nechta logo bo'lsa, id to'qnashuvi belgini yo'qotib qo'yadi */}
-      <rect width="48" height="48" rx="13" fill="#0b7f79" />
-      <path d={STAR_PATH} fill="#fff" />
-      <circle cx="24" cy="24" r="6.2" fill="#0b7f79" />
-      <circle cx="24" cy="24" r="3.6" fill="#f2a93b" />
+      <rect width="48" height="48" rx="12" fill={MARK.bg} />
+      <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" fill="none" stroke="#f2a93b" strokeOpacity="0.55" strokeWidth="1.5" />
+      <path d={MARK.outer} fill="#f2a93b" />
+      <path d={MARK.inner} fill="#d6336c" />
+      <path d={MARK.core} fill="#fff" />
     </svg>
   );
 }
