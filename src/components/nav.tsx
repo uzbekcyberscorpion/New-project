@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import "./print-button"; // Window.KarvonboshiApp turi
 import { Icon, Logo } from "./icons";
 
 export interface NavItem {
@@ -16,6 +17,8 @@ export interface NavItem {
 export function Nav({ items, orgName, userName, roleLabel, logout }: { items: NavItem[]; orgName: string; userName: string; roleLabel: string; logout: () => Promise<void> }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [inApp, setInApp] = useState(false);
+  useEffect(() => setInApp(!!window.KarvonboshiApp), []);
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -32,7 +35,12 @@ export function Nav({ items, orgName, userName, roleLabel, logout }: { items: Na
     <div className="border-t border-white/10 p-4 text-sm">
       <div className="font-semibold text-white">{userName}</div>
       <div className="text-white/60">{roleLabel}</div>
-      <form action={logout} className="mt-3">
+      {inApp && (
+        <button type="button" onClick={() => window.KarvonboshiApp?.changeServer()} className="mt-3 inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-white/80 hover:bg-white/10 hover:text-white">
+          <Icon name="gear" className="h-4 w-4" /> Server manzili
+        </button>
+      )}
+      <form action={logout} className={inApp ? "" : "mt-3"}>
         <button className="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-white/80 hover:bg-white/10 hover:text-white" type="submit">
           <Icon name="logout" className="h-4 w-4" /> Chiqish
         </button>
