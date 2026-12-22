@@ -9,7 +9,12 @@ declare global {
 
 function createPool() {
   const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL o'rnatilmagan");
+  if (!url) {
+    // "next build" paytida sahifalar faqat tahlil qilinadi, bazaga so'rov yuborilmaydi —
+    // shuning uchun yig'ish bosqichida manzil bo'lmasa ham ulanmaydigan bo'sh pool yetarli.
+    if (process.env.NEXT_PHASE === "phase-production-build") return new Pool({ max: 1 });
+    throw new Error("DATABASE_URL o'rnatilmagan");
+  }
   return new Pool({ connectionString: url, max: Number(process.env.DB_POOL_MAX ?? 10) });
 }
 
