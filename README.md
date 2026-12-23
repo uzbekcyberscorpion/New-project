@@ -107,4 +107,6 @@ echo "sdk.dir=/path/to/android-sdk" > local.properties
 
 Natija: `android/app/build/outputs/apk/release/app-release.apk`.
 
+Sayt orqali tarqatish: yangi APK'ni `public/download/Ozbekona.apk` ga nusxalang. Kirish sahifasidagi "Android ilovasini yuklab olish" tugmasi shu faylni beradi. Har yangi versiyada `versionCode` ni oshiring, aks holda ilova eski versiya ustiga o'rnatilmaydi.
+
 **Muhim:** imzolash kalitini (`ozbekona-release.keystore` va `keystore.properties`) yo'qotmang. Ilovaning keyingi yangilanishlari faqat shu kalit bilan imzolansa, eski ilova ustiga o'rnatiladi.
