@@ -1,3 +1,4 @@
+import { Select } from "@/components/select";
 import Link from "next/link";
 import { StockDocForm } from "@/components/stock-doc-form";
 import { Empty, PageHeader, TableWrap } from "@/components/ui";
@@ -20,10 +21,10 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
     <div className="flex flex-col gap-4">
       <PageHeader title="Ombor qoldiqlari" />
       <form className="flex flex-wrap items-center gap-2">
-        <select name="w" defaultValue={sp.w ?? ""} className="input w-auto">
+        <Select name="w" defaultValue={sp.w ?? ""} className="input w-auto">
           <option value="">Barcha omborlar</option>
           {p.warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
-        </select>
+        </Select>
         <label className="flex items-center gap-1 text-sm"><input type="checkbox" name="low" value="1" defaultChecked={sp.low === "1"} /> Faqat kam qolganlar</label>
         <button className="btn-secondary">Ko'rsatish</button>
       </form>

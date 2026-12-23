@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/components/select";
 import { useState, useTransition } from "react";
 import type { ActionState } from "@/lib/action";
 import { FormMessage } from "./action-form";
@@ -46,16 +47,16 @@ export function StockDocForm({
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="field">
           <label>{mode === "adjust" ? "Ombor" : "Qaysi ombordan"}</label>
-          <select className="input" value={from} onChange={(e) => setFrom(e.target.value)}>
+          <Select className="input" value={from} onChange={(e) => setFrom(e.target.value)}>
             {warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
-          </select>
+          </Select>
         </div>
         {mode === "transfer" && (
           <div className="field">
             <label>Qaysi omborga</label>
-            <select className="input" value={to} onChange={(e) => setTo(e.target.value)}>
+            <Select className="input" value={to} onChange={(e) => setTo(e.target.value)}>
               {warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
-            </select>
+            </Select>
           </div>
         )}
         <div className="field">

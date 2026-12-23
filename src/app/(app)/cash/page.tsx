@@ -1,3 +1,4 @@
+import { Select } from "@/components/select";
 import { redirect } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { Badge, Empty, PageHeader, Stat, TableWrap } from "@/components/ui";
@@ -15,9 +16,9 @@ export default async function CashPage() {
   const [balances, payments] = await Promise.all([listCashBalances(user.ctx), listPayments(user.ctx, { limit: 300 })]);
   const accounts = balances.filter((b) => b.active);
   const accountSelect = (name = "cashAccountId") => (
-    <select name={name} className="input" required>
+    <Select name={name} className="input" required>
       {accounts.map((a) => <option key={a.id} value={a.id}>{a.name} ({a.currency})</option>)}
-    </select>
+    </Select>
   );
   return (
     <div className="flex flex-col gap-6">

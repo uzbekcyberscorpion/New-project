@@ -6,7 +6,7 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div>
         <h1>{title}</h1>
-        <span className="mt-1.5 block h-1 w-12 rounded-full bg-gradient-to-r from-saffron to-blue-500" aria-hidden="true" />
+        <span className="mt-1.5 block h-1 w-12 rounded-full bg-gradient-to-r from-lime to-blue-500" aria-hidden="true" />
       </div>
       <div className="flex flex-wrap gap-2">{children}</div>
     </div>
@@ -39,10 +39,10 @@ export function Empty({ children = "Hozircha ma'lumot yo'q" }: { children?: Reac
 }
 
 const ACCENTS = {
-  atlas: { chip: "bg-blue-100 text-blue-700", bar: "from-blue-400 to-blue-600" },
-  saffron: { chip: "bg-amber-100 text-amber-700", bar: "from-amber-400 to-amber-700" },
+  violet: { chip: "bg-blue-100 text-blue-700", bar: "from-blue-400 to-blue-600" },
+  amber: { chip: "bg-amber-100 text-amber-700", bar: "from-amber-400 to-amber-500" },
   red: { chip: "bg-red-100 text-red-700", bar: "from-red-400 to-red-600" },
-  lapis: { chip: "bg-purple-100 text-purple-700", bar: "from-purple-700 to-plum-800" },
+  sky: { chip: "bg-purple-100 text-purple-700", bar: "from-sky-400 to-purple-700" },
   green: { chip: "bg-green-100 text-green-700", bar: "from-green-600 to-green-700" },
 } as const;
 
@@ -52,7 +52,7 @@ export function Stat({
   hint,
   tone,
   icon,
-  accent = "atlas",
+  accent = "violet",
   variant = "plain",
 }: {
   label: string;
@@ -65,16 +65,17 @@ export function Stat({
 }) {
   if (variant === "hero") {
     return (
-      <div className="naqsh relative overflow-hidden rounded-3xl bg-gradient-to-br from-plum-800 via-plum-700 to-blue-700 p-5 text-white shadow-xl shadow-plum-900/25 sm:col-span-2 sm:p-6">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink-800 via-ink-700 to-blue-700 p-5 text-white shadow-xl shadow-ink-900/25 sm:col-span-2 sm:p-6">
         <div className="relative z-10 flex items-start justify-between gap-3">
           <div>
             <div className="text-sm font-medium text-white/75">{label}</div>
             <div className="mt-1 text-3xl font-extrabold tracking-tight tabular-nums">{value}</div>
             {hint ? <div className="mt-2 text-sm text-white/75">{hint}</div> : null}
           </div>
-          {icon && <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-saffron text-plum-900 shadow-lg shadow-black/20"><Icon name={icon} className="h-6 w-6" /></span>}
+          {icon && <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-ink-900 shadow-lg shadow-black/20"><Icon name={icon} className="h-6 w-6" /></span>}
         </div>
-        <div className="absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-saffron/25 blur-3xl" aria-hidden="true" />
+        <div className="naqsh absolute inset-0" aria-hidden="true" />
+        <div className="absolute -bottom-16 -right-10 h-48 w-48 rounded-full bg-lime/25 blur-3xl" aria-hidden="true" />
         <div className="absolute -left-10 -top-16 h-40 w-40 rounded-full bg-blue-400/25 blur-3xl" aria-hidden="true" />
       </div>
     );

@@ -70,7 +70,7 @@ export function Nav({ items, orgName, userName, roleLabel, logout }: { items: Na
   return (
     <>
       {/* Kompyuter: yon menyu */}
-      <aside className="naqsh sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-plum-800 lg:flex">
+      <aside className="naqsh sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-ink-800 lg:flex">
         <Link href="/" className="flex items-center gap-3 px-5 py-5">
           <Logo />
           <div className="min-w-0">
@@ -118,7 +118,7 @@ export function Nav({ items, orgName, userName, roleLabel, logout }: { items: Na
       {open && (
         <div className="fixed inset-0 z-20 lg:hidden">
           <button className="absolute inset-0 bg-slate-900/40" aria-label="Yopish" onClick={() => setOpen(false)} />
-          <div className="naqsh absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-3xl bg-plum-800 pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
+          <div className="naqsh absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-3xl bg-ink-800 pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
             <div className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-white/25" />
             {list}
             {footer}

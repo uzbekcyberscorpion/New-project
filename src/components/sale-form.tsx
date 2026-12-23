@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/components/select";
 import { useMemo, useState, useTransition } from "react";
 import type { ActionState } from "@/lib/action";
 import { FormMessage } from "./action-form";
@@ -96,29 +97,29 @@ export function SaleForm({
       <div className="card grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div className="field">
           <label>Ombor</label>
-          <select className="input" value={warehouseId} onChange={(e) => setWarehouseId(e.target.value)}>
+          <Select className="input" value={warehouseId} onChange={(e) => setWarehouseId(e.target.value)}>
             {warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
-          </select>
+          </Select>
         </div>
         <div className="field sm:col-span-2">
           <label>Mijoz (nasiya uchun majburiy)</label>
-          <select className="input" value={customerId} onChange={(e) => setCustomerId(e.target.value)}>
+          <Select className="input" value={customerId} onChange={(e) => setCustomerId(e.target.value)}>
             <option value="">— oddiy xaridor —</option>
             {customers.map((c) => <option key={c.id} value={c.id}>{c.name}{c.phone ? ` · ${c.phone}` : ""}</option>)}
-          </select>
+          </Select>
         </div>
         <div className="field">
           <label>Valyuta</label>
-          <select className="input" value={currency} onChange={(e) => { setCurrency(e.target.value); setCashAccountId(""); }}>
+          <Select className="input" value={currency} onChange={(e) => { setCurrency(e.target.value); setCashAccountId(""); }}>
             {currencies.map((c) => <option key={c}>{c}</option>)}
-          </select>
+          </Select>
         </div>
         <div className="field">
           <label>Narx turi</label>
-          <select className="input" value={priceType} onChange={(e) => setPriceType(e.target.value as "retail")}>
+          <Select className="input" value={priceType} onChange={(e) => setPriceType(e.target.value as "retail")}>
             <option value="retail">Chakana</option>
             <option value="wholesale">Ulgurji</option>
-          </select>
+          </Select>
         </div>
         {currency !== baseCurrency && (
           <div className="field">
@@ -180,10 +181,10 @@ export function SaleForm({
         </div>
         <div className="field">
           <label>Kassa</label>
-          <select className="input" value={cashAccountId || (accounts.length === 1 ? accounts[0]!.id : "")} onChange={(e) => setCashAccountId(e.target.value)}>
+          <Select className="input" value={cashAccountId || (accounts.length === 1 ? accounts[0]!.id : "")} onChange={(e) => setCashAccountId(e.target.value)}>
             {accounts.length !== 1 && <option value="">— tanlang —</option>}
             {accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
-          </select>
+          </Select>
           {!accounts.length && <span className="text-xs text-amber-700">{currency} valyutasidagi kassa yo'q</span>}
         </div>
         {debt > 0 && (

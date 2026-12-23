@@ -3,7 +3,8 @@ import { Logo } from "./icons";
 /** Kirish va ro'yxatdan o'tish sahifalari uchun umumiy ko'rinish. */
 export function AuthShell({ title, subtitle, children, footer }: { title: string; subtitle?: string; children: React.ReactNode; footer?: React.ReactNode }) {
   return (
-    <main className="naqsh flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-plum-900 via-plum-800 to-blue-800 px-4 py-10">
+    <main className="relative isolate flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-ink-900 via-ink-800 to-blue-800 px-4 py-10">
+      <div className="naqsh pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
       <div className="mb-6 flex items-center gap-3 text-white">
         <Logo className="h-12 w-12" />
         <div>
@@ -16,7 +17,7 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
         {subtitle && <p className="muted mb-4">{subtitle}</p>}
         <div className={subtitle ? "" : "mt-4"}>{children}</div>
       </div>
-      {footer && <p className="mt-5 text-center text-sm text-white/80 [&_a]:font-semibold [&_a]:text-amber-100 [&_a]:underline">{footer}</p>}
+      {footer && <p className="mt-5 text-center text-sm text-white/80 [&_a]:font-semibold [&_a]:text-lime [&_a]:underline">{footer}</p>}
     </main>
   );
 }

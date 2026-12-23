@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/components/select";
 import { useState } from "react";
 import type { ActionState } from "@/lib/action";
 import { ActionForm } from "./action-form";
@@ -27,7 +28,7 @@ export function PartyPaymentForm({
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="field">
           <label>Kassa / hisob</label>
-          <select
+          <Select
             name="cashAccountId"
             className="input"
             value={accountId}
@@ -39,7 +40,7 @@ export function PartyPaymentForm({
             }}
           >
             {accounts.map((a) => <option key={a.id} value={a.id}>{a.name} ({a.currency})</option>)}
-          </select>
+          </Select>
         </div>
         <div className="field">
           <label>Summa {acc ? `(${acc.currency})` : ""}</label>
@@ -47,9 +48,9 @@ export function PartyPaymentForm({
         </div>
         <div className="field">
           <label>Qaysi valyutadagi qarz yopiladi</label>
-          <select name="settledCurrency" className="input" value={settle} onChange={(e) => setSettle(e.target.value)}>
+          <Select name="settledCurrency" className="input" value={settle} onChange={(e) => setSettle(e.target.value)}>
             {currencies.map((c) => <option key={c}>{c}</option>)}
-          </select>
+          </Select>
         </div>
         {cross && (
           <div className="field">

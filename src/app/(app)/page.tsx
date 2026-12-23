@@ -26,14 +26,14 @@ export default async function DashboardPage() {
         ) : (
           <Stat variant="hero" icon="receipt" label="Shu oy savdo" value={money(d.monthSales.revenue, b)} hint={`${d.monthSales.count} ta sotuv`} />
         )}
-        <Stat icon="receipt" accent="atlas" label="Bugungi savdo" value={money(d.todaySales.revenue, b)} hint={`${d.todaySales.count} ta sotuv${d.todaySales.grossProfit !== null ? ` · foyda ${money(d.todaySales.grossProfit, b)}` : ""}`} />
+        <Stat icon="receipt" accent="violet" label="Bugungi savdo" value={money(d.todaySales.revenue, b)} hint={`${d.todaySales.count} ta sotuv${d.todaySales.grossProfit !== null ? ` · foyda ${money(d.todaySales.grossProfit, b)}` : ""}`} />
         {d.monthSales.grossProfit !== null && (
           <Stat icon="tag" accent="green" label="Shu oy yalpi foyda" value={money(d.monthSales.grossProfit, b)} hint={`Xarajatlar: ${money(d.monthExpenses.totalBase, b)}`} />
         )}
 
         <Stat icon="users" accent="red" label="Mijozlar qarzi (bizga)" value={totals(d.receivables.totals)} tone={d.receivables.totals.length ? "red" : undefined} />
-        <Stat icon="factory" accent="lapis" label="Ta'minotchilarga qarzimiz" value={totals(d.payables.totals)} hint={d.payables.advances.length ? <>Avans: {d.payables.advances.map((a) => money(a.amount, a.currency)).join(", ")}</> : undefined} />
-        {d.stockValue !== null && <Stat icon="box" accent="saffron" label="Ombordagi tovar (tannarxda)" value={money(d.stockValue, b)} />}
+        <Stat icon="factory" accent="sky" label="Ta'minotchilarga qarzimiz" value={totals(d.payables.totals)} hint={d.payables.advances.length ? <>Avans: {d.payables.advances.map((a) => money(a.amount, a.currency)).join(", ")}</> : undefined} />
+        {d.stockValue !== null && <Stat icon="box" accent="amber" label="Ombordagi tovar (tannarxda)" value={money(d.stockValue, b)} />}
         <Stat icon="bag" accent={d.lowStockCount ? "red" : "green"} label="Kam qolgan tovarlar" value={d.lowStockCount} tone={d.lowStockCount ? "red" : undefined} />
       </section>
 
@@ -133,7 +133,7 @@ function Greeting({ name, canSell, canShip, canPay }: { name: string; canSell: b
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <div className="text-sm font-semibold text-amber-700">{uzDate(now)}</div>
+        <div className="text-sm font-semibold text-blue-700">{uzDate(now)}</div>
         <h1 className="text-2xl sm:text-3xl">{hello}, {first}!</h1>
       </div>
       {actions.length > 0 && (

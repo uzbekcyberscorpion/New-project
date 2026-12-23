@@ -1,3 +1,4 @@
+import { Select } from "@/components/select";
 import Link from "next/link";
 import { ActionForm } from "@/components/action-form";
 import { Badge, Empty, PageHeader, Stat, TableWrap } from "@/components/ui";
@@ -112,10 +113,10 @@ export default async function ShipmentPage({ params }: { params: Promise<{ id: s
             <div className="card">
               <h2 className="mb-3">Holatni o'zgartirish</h2>
               <ActionForm action={setStatusAction.bind(null, id)} submitLabel="O'zgartirish">
-                <select name="status" className="input" defaultValue={s.status}>
+                <Select name="status" className="input" defaultValue={s.status}>
                   {NEXT_STATUSES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                   <option value="cancelled">Bekor qilish</option>
-                </select>
+                </Select>
               </ActionForm>
             </div>
           )}

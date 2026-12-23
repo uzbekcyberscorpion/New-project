@@ -57,14 +57,15 @@ public class MainActivity extends Activity {
     private static final String PREFS = "ozbekona";
     private static final String KEY_URL = "server_url";
 
-    // Ranglar veb-ilova bilan bir xil: tun binafsha, za'faron oltin, krem qog'oz
-    private static final int PLUM = Color.parseColor("#43123C");
-    private static final int PLUM_DARK = Color.parseColor("#2E0B29");
-    private static final int OLTIN = Color.parseColor("#F2A93B");
-    private static final int PAPER = Color.parseColor("#F8F3EA");
-    private static final int INK = Color.parseColor("#1C1814");
-    private static final int MUTED = Color.parseColor("#6E6553");
-    private static final int QIZIL = Color.parseColor("#AE2A10");
+    // Ranglar veb-ilova bilan bir xil: to'q siyoh, elektr binafsha, limon-yashil, toza fon
+    private static final int SIYOH = Color.parseColor("#14123A");
+    private static final int SIYOH_DARK = Color.parseColor("#0C0A26");
+    private static final int BINAFSHA = Color.parseColor("#5B3DF5");
+    private static final int LIMON = Color.parseColor("#C6F432");
+    private static final int PAPER = Color.parseColor("#F6F7FB");
+    private static final int INK = Color.parseColor("#14162A");
+    private static final int MUTED = Color.parseColor("#616880");
+    private static final int QIZIL = Color.parseColor("#BE123C");
 
     private FrameLayout root;
     private WebView web;
@@ -160,7 +161,7 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setMax(100);
-        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(OLTIN));
+        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(LIMON));
         root.addView(progress, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3), Gravity.TOP));
 
         if (state != null && web.restoreState(state) != null) return;
@@ -278,8 +279,8 @@ public class MainActivity extends Activity {
         go.setAllCaps(false);
         go.setTextSize(16);
         go.setTypeface(Typeface.DEFAULT_BOLD);
-        go.setTextColor(PLUM_DARK);
-        go.setBackground(rounded(OLTIN, 14));
+        go.setTextColor(Color.WHITE);
+        go.setBackground(rounded(BINAFSHA, 14));
         card.addView(go, margins(0, dp(14), 0, 0, ViewGroup.LayoutParams.MATCH_PARENT, dp(50)));
 
         View.OnClickListener submit = v -> {
@@ -364,8 +365,8 @@ public class MainActivity extends Activity {
         retry.setAllCaps(false);
         retry.setTextSize(16);
         retry.setTypeface(Typeface.DEFAULT_BOLD);
-        retry.setTextColor(PLUM_DARK);
-        retry.setBackground(rounded(OLTIN, 14));
+        retry.setTextColor(SIYOH_DARK);
+        retry.setBackground(rounded(LIMON, 14));
         retry.setOnClickListener(v -> {
             removeOverlay();
             if (web != null) web.reload();
@@ -387,7 +388,7 @@ public class MainActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER);
         box.setPadding(dp(24), dp(48), dp(24), dp(48));
-        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{PLUM_DARK, PLUM, Color.parseColor("#5A1A4F")});
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{SIYOH_DARK, SIYOH, Color.parseColor("#2A2766")});
         box.setBackground(bg);
         box.setClickable(true); // ostidagi WebView'ga bosish o'tmasin
         return box;
@@ -424,7 +425,7 @@ public class MainActivity extends Activity {
 
     private GradientDrawable stroked() {
         GradientDrawable d = rounded(Color.WHITE, 12);
-        d.setStroke(dp(1), Color.parseColor("#CDC8B8"));
+        d.setStroke(dp(1), Color.parseColor("#CBD0DD"));
         return d;
     }
 

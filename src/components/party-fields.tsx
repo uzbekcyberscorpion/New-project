@@ -1,3 +1,4 @@
+import { Select } from "@/components/select";
 import { CURRENCIES } from "@/server/validation";
 
 export function CustomerFields({ c }: { c?: { name: string; phone: string | null; notes: string | null; creditLimit: string | null } }) {
@@ -19,9 +20,9 @@ export function SupplierFields({ s }: { s?: { name: string; country: string | nu
       <div className="field"><label>Telefon / aloqa</label><input name="phone" className="input" maxLength={50} defaultValue={s?.phone ?? ""} /></div>
       <div className="field">
         <label>Hisob-kitob valyutasi</label>
-        <select name="currency" className="input" defaultValue={s?.currency ?? "USD"}>
+        <Select name="currency" className="input" defaultValue={s?.currency ?? "USD"}>
           {CURRENCIES.map((c) => <option key={c}>{c}</option>)}
-        </select>
+        </Select>
       </div>
       <div className="field sm:col-span-2"><label>Izoh</label><input name="notes" className="input" maxLength={1000} defaultValue={s?.notes ?? ""} /></div>
     </div>

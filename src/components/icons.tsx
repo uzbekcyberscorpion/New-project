@@ -24,9 +24,9 @@ export function Icon({ name, className = "h-5 w-5" }: { name: string; className?
   );
 }
 
-/** O‘zbekona belgisi: tun binafsha fonda atlas (abr) olmosi — za'faron, qirmizi va oq. */
+/** O‘zbekona belgisi: to'q siyoh fonda atlas (abr) olmosi — limon, binafsha va oq. */
 export const MARK = {
-  bg: "#43123c",
+  bg: "#14123a",
   outer: "M24 6l3 4-1 1 4 5-1 1 6 8-6 8 1 1-4 5 1 1-3 4-3-4 1-1-4-5 1-1-6-8 6-8-1-1 4-5-1-1z",
   inner: "M24 15l2 3-1 1 4 6-4 6 1 1-2 3-2-3 1-1-4-6 4-6-1-1z",
   core: "M24 21.5l3 3.5-3 3.5-3-3.5z",
@@ -36,9 +36,9 @@ export function Logo({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
       <rect width="48" height="48" rx="12" fill={MARK.bg} />
-      <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" fill="none" stroke="#f2a93b" strokeOpacity="0.55" strokeWidth="1.5" />
-      <path d={MARK.outer} fill="#f2a93b" />
-      <path d={MARK.inner} fill="#d6336c" />
+      <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" fill="none" stroke="#c6f432" strokeOpacity="0.45" strokeWidth="1.5" />
+      <path d={MARK.outer} fill="#c6f432" />
+      <path d={MARK.inner} fill="#8c6dfb" />
       <path d={MARK.core} fill="#fff" />
     </svg>
   );

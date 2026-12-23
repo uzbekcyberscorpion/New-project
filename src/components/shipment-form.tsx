@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/components/select";
 import { useState, useTransition } from "react";
 import type { ActionState } from "@/lib/action";
 import { FormMessage } from "./action-form";
@@ -115,7 +116,7 @@ export function ShipmentForm({
       <div className="card grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="field sm:col-span-2">
           <label>Ta'minotchi (xorijiy zavod/firma)</label>
-          <select
+          <Select
             className="input"
             required
             value={head.supplierId}
@@ -126,19 +127,19 @@ export function ShipmentForm({
           >
             <option value="">— tanlang —</option>
             {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.currency})</option>)}
-          </select>
+          </Select>
         </div>
         <div className="field">
           <label>Qabul qilinadigan ombor</label>
-          <select className="input" required value={head.warehouseId} onChange={(e) => setHead({ ...head, warehouseId: e.target.value })}>
+          <Select className="input" required value={head.warehouseId} onChange={(e) => setHead({ ...head, warehouseId: e.target.value })}>
             {warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
-          </select>
+          </Select>
         </div>
         <div className="field">
           <label>Narxlar valyutasi</label>
-          <select className="input" value={head.currency} onChange={(e) => setHead({ ...head, currency: e.target.value })}>
+          <Select className="input" value={head.currency} onChange={(e) => setHead({ ...head, currency: e.target.value })}>
             {currencies.map((c) => <option key={c}>{c}</option>)}
-          </select>
+          </Select>
         </div>
         <div className="field">
           <label>Buyurtma sanasi</label>
@@ -192,9 +193,9 @@ export function ShipmentForm({
           <div key={c.key} className="grid grid-cols-12 items-end gap-2 border-b border-slate-100 pb-3">
             <div className="field col-span-6 sm:col-span-2">
               <label>Turi</label>
-              <select className="input" value={c.type} onChange={(e) => setCost(c.key, { type: e.target.value })}>
+              <Select className="input" value={c.type} onChange={(e) => setCost(c.key, { type: e.target.value })}>
                 {COST_TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-              </select>
+              </Select>
             </div>
             <div className="field col-span-6 sm:col-span-2">
               <label>Summa</label>
@@ -202,16 +203,16 @@ export function ShipmentForm({
             </div>
             <div className="field col-span-4 sm:col-span-1">
               <label>Valyuta</label>
-              <select className="input" value={c.currency} onChange={(e) => setCost(c.key, { currency: e.target.value })}>
+              <Select className="input" value={c.currency} onChange={(e) => setCost(c.key, { currency: e.target.value })}>
                 {currencies.map((x) => <option key={x}>{x}</option>)}
-              </select>
+              </Select>
             </div>
             <div className="field col-span-8 sm:col-span-3">
               <label>Kimga to'lanadi (qarz yoziladi)</label>
-              <select className="input" value={c.supplierId} onChange={(e) => setCost(c.key, { supplierId: e.target.value })}>
+              <Select className="input" value={c.supplierId} onChange={(e) => setCost(c.key, { supplierId: e.target.value })}>
                 <option value="">— alohida to'lanadi —</option>
                 {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-              </select>
+              </Select>
             </div>
             <div className="field col-span-10 sm:col-span-3">
               <label>Izoh</label>
@@ -228,10 +229,10 @@ export function ShipmentForm({
           </button>
           <label className="flex items-center gap-2 text-sm">
             Taqsimlash:
-            <select className="input w-auto" value={head.allocationMethod} onChange={(e) => setHead({ ...head, allocationMethod: e.target.value as "by_value" })}>
+            <Select className="input w-auto" value={head.allocationMethod} onChange={(e) => setHead({ ...head, allocationMethod: e.target.value as "by_value" })}>
               <option value="by_value">tovar qiymatiga qarab</option>
               <option value="by_quantity">tovar miqdoriga qarab</option>
-            </select>
+            </Select>
           </label>
         </div>
       </div>

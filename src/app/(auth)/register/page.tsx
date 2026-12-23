@@ -1,3 +1,4 @@
+import { Select } from "@/components/select";
 import Link from "next/link";
 import { AuthShell } from "@/components/auth-shell";
 import { redirect } from "next/navigation";
@@ -17,9 +18,9 @@ export default async function RegisterPage() {
           </div>
           <div className="field">
             <label htmlFor="baseCurrency">Asosiy valyuta (hisobotlar shu valyutada)</label>
-            <select id="baseCurrency" name="baseCurrency" className="input" defaultValue="UZS">
+            <Select id="baseCurrency" name="baseCurrency" className="input" defaultValue="UZS">
               {CURRENCIES.map((c) => <option key={c}>{c}</option>)}
-            </select>
+            </Select>
           </div>
           <div className="field">
             <label htmlFor="fullName">Ismingiz</label>

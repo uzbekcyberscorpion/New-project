@@ -1,3 +1,4 @@
+import { Select } from "@/components/select";
 import { ActionForm } from "@/components/action-form";
 import { Badge, PageHeader, TableWrap } from "@/components/ui";
 import { day, money } from "@/lib/format";
@@ -32,7 +33,7 @@ export default async function SettingsPage() {
             {rates.map((r) => <Badge key={r.currency} tone="blue">1 {r.currency} = {money(r.rate)} {user.ctx.baseCurrency} ({day(r.date)})</Badge>)}
           </div>
           <ActionForm action={setRateAction} className="flex flex-wrap items-end gap-2" submitLabel="Saqlash">
-            <div className="field"><label>Valyuta</label><select name="currency" className="input">{CURRENCIES.filter((c) => c !== user.ctx.baseCurrency).map((c) => <option key={c}>{c}</option>)}</select></div>
+            <div className="field"><label>Valyuta</label><Select name="currency" className="input">{CURRENCIES.filter((c) => c !== user.ctx.baseCurrency).map((c) => <option key={c}>{c}</option>)}</Select></div>
             <div className="field"><label>Kurs</label><input name="rate" className="input" inputMode="decimal" required /></div>
             <div className="field"><label>Sana</label><input name="date" type="date" className="input" defaultValue={today()} required /></div>
           </ActionForm>
@@ -55,8 +56,8 @@ export default async function SettingsPage() {
           {can(role, "catalog.manage") && (
             <ActionForm action={addCashAccountAction} className="flex flex-wrap items-end gap-2" submitLabel="Qo'shish" resetOnSuccess>
               <div className="field"><label>Nomi</label><input name="name" className="input" required maxLength={200} /></div>
-              <div className="field"><label>Turi</label><select name="type" className="input">{Object.entries(ACCOUNT_TYPES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
-              <div className="field"><label>Valyuta</label><select name="currency" className="input">{CURRENCIES.map((c) => <option key={c}>{c}</option>)}</select></div>
+              <div className="field"><label>Turi</label><Select name="type" className="input">{Object.entries(ACCOUNT_TYPES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select></div>
+              <div className="field"><label>Valyuta</label><Select name="currency" className="input">{CURRENCIES.map((c) => <option key={c}>{c}</option>)}</Select></div>
             </ActionForm>
           )}
         </section>
@@ -91,9 +92,9 @@ export default async function SettingsPage() {
             <div className="field"><label>Login</label><input name="login" className="input" required autoComplete="off" /></div>
             <div className="field"><label>Parol</label><input name="password" type="password" className="input" required minLength={8} autoComplete="new-password" /></div>
             <div className="field"><label>Lavozim</label>
-              <select name="role" className="input">
+              <Select name="role" className="input">
                 {(["seller", "warehouse", "accountant", "admin"] as const).map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
-              </select>
+              </Select>
             </div>
           </ActionForm>
         </section>
